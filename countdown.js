@@ -1,6 +1,6 @@
 /* ==========================================================================
-   STARKNET L1 · POST-QUANTUM CHRONOMETER ENGINE
-   Live UTC Countdown · EN/TR i18n · Horological Canvas · Web Crypto Hash Lab
+   STARKNET L1 · HIGHER GROUND CHRONOMETER ENGINE
+   Rolling Odometer · Hero Orbital Optics · Quantum Attack Sim · Live Hash Vault
    ========================================================================== */
 
 (() => {
@@ -13,398 +13,249 @@
       ms: Date.parse('2027-01-17T16:39:49Z'), // Exactly +45 days from Dec 3, 2026 16:39:49 UTC
       totalDays: 45,
       iso: '2027-01-17T16:39:49Z',
+      caption: '45-day public testnet sprint elapsed since Dec 3, 2026',
+      kicker: "Estimated Public Testnet Target (+45d from Eli's Post)",
+      reached: '45-day public testnet target reached · check official Starknet channels',
     },
     mainnet: {
       ms: Date.parse('2027-03-31T23:59:59Z'), // End of Q1 2027 target window
       totalDays: 118,
       iso: '2027-03-31T23:59:59Z',
+      caption: 'Q1 2027 mainnet horizon elapsed since Dec 3, 2026',
+      kicker: 'Q1 2027 Mainnet Target Horizon (End of Q1 Window)',
+      reached: 'Q1 2027 target horizon reached · check official Starknet channels',
     },
   };
 
-  // Bilingual dictionary (English + Turkish)
-  const I18N = {
-    en: {
-      pageTitle: 'Starknet L1 · Post-Quantum Countdown',
-      navManifesto: 'Vision',
-      navCrypto: 'PQAI Architecture',
-      navPillars: 'Four Rules',
-      navRoadmap: 'Roadmap',
-      navOfficial: 'starknet.io/L1',
-      metaTrack: 'PQAI BASE LAYER',
-      metaAnnounced: 'DEC 03, 2026 ANNOUNCEMENT',
-      metaHorizon: '100-YEAR HORIZON',
-      heroTitleMain: 'Starknet L1',
-      heroTitleSub: 'Post-Quantum, AI\u2011Ready.',
-      heroLead:
-        'An independent, hash-based base layer for <strong>STRK</strong> and real-world assets — engineered with ZK-STARK verification to keep money safe for a hundred years.',
-      tabTestnet: 'Public Testnet',
-      tabTestnetTag: '45 DAYS',
-      tabMainnet: 'L1 Mainnet',
-      tabMainnetTag: 'Q1 2027',
-      tzLocal: 'LOCAL',
-      unitDays: 'Days',
-      unitHours: 'Hours',
-      unitMinutes: 'Minutes',
-      unitSeconds: 'Seconds',
-      progressCaptionTestnet: '45-day sprint elapsed since Dec 3, 2026 announcement',
-      progressCaptionMainnet: 'Q1 2027 mainnet horizon elapsed since Dec 3, 2026 announcement',
-      targetLabelTestnet: "Estimated Public Testnet Target (+45d from Eli's post)",
-      targetLabelMainnet: 'Q1 2027 Mainnet Target Horizon (End of Q1 Window)',
-      targetReachedTestnet: '45-day public testnet target reached · check official Starknet channels',
-      targetReachedMainnet: 'Q1 2027 target window reached · check official Starknet channels',
-      dayCounter: (day, total) => `DAY ${String(day).padStart(2, '0')} / ${total}`,
-      btnShareX: 'Share on X',
-      btnCalendar: 'Add .ics',
-      btnCopy: 'Copy Link',
-      toastCopied: 'Countdown link copied to clipboard',
-      toastCalendar: 'Calendar reminder (.ics) downloaded',
-      shareTweetTestnet: (d, h) =>
-        `${d}d ${h}h until Starknet L1's 45-day post-quantum public testnet target. Hash-based signatures & ZK-STARKs built to keep assets safe for 100 years. @Starknet @EliBenSasson`,
-      shareTweetMainnet: (d, h) =>
-        `${d}d ${h}h left in the Q1 2027 target window for Starknet L1's post-quantum mainnet launch. @Starknet @EliBenSasson`,
-      sig45: 'Public testnet launch target from Dec 3, 2026 announcement',
-      sigMainnet: 'Target window for Starknet L1 post-quantum mainnet',
-      sigVote: 'STRK voting power supporting independent L1 research (Oct 2026)',
-      sigVolume: 'Transaction volume secured by STARK proofs since June 2020',
-      sec01Kicker: 'THE INFLECTION',
-      sec01Title: 'The world we all thought we knew is over.',
-      sec01Sub:
-        'AI is accelerating mathematical research and software exploitation alike. Financial infrastructure built on elliptic-curve assumptions cannot wait until after a breakthrough to migrate.',
-      eliVisionQuote:
-        '“I feel like the ground is falling from beneath our feet, because AI is challenging the math and code assumptions I once held sacred.”',
-      eliRole: 'StarkWare Co-Founder · Co-Inventor of ZK-STARKs',
-      tweetBody:
-        '“I\'ve spent my career in cryptography. AI is challenging the security of our financial systems. We\'ve prepared for this day for the past 8 years. <strong>In 45 days, the testnet for Starknet L1 will launch: Quantum-resistant, to keep assets safe for 100 years.</strong>”',
-      linkReadPost: 'Read X announcement',
-      linkReadVision: 'Read L1 vision paper',
-      sec02Kicker: 'PQAI FOUNDATION',
-      sec02Title: 'Why an independent hash-based Layer 1.',
-      sec02Sub:
-        "A Layer 2 can upgrade its wallets, yet final settlement still moves at the host chain's timetable. Building Starknet L1 gives STRK holders full post-quantum protection across both execution and settlement — years ahead of legacy timelines.",
-      compLegacyLabel: 'Legacy Elliptic-Curve Chains',
-      compLegacyTitle: "Exposed to Shor's Algorithm & Transition Lag",
-      compLegacy1Title: 'Elliptic-curve signature assumptions',
-      compLegacy1Desc:
-        'Quantum algorithms already show how to derive private keys from public keys; AI-driven algorithmic improvements could lower the hardware threshold unexpectedly.',
-      compLegacy2Title: 'Multi-year host-chain migration lag',
-      compLegacy2Desc:
-        'Ethereum targets post-quantum core readiness around late 2029. Every month spent waiting is a month long-term holders lose to migrate safely.',
-      compLegacy3Title: 'Complex base-layer attack surface',
-      compLegacy3Desc:
-        'Monolithic execution on L1 expands protocol complexity, making formal verification harder as AI accelerates vulnerability discovery.',
-      compStarkLabel: 'Starknet L1 · Post-Quantum Base Layer',
-      compStarkTitle: 'Hash-Based Signatures & ZK-STARK Settlement',
-      compStark1Title: '100% hash-based authorization from genesis',
-      compStark1Desc:
-        'Every base-layer signature uses cryptographic hash functions — the same post-quantum primitive that has powered STARK proofs since 2020.',
-      compStark2Title: 'Independent settlement with STRK hard cap',
-      compStark2Desc:
-        'STRK becomes the native L1 asset securing both the vault layer and L2s above it, with issuance declining over time toward a hard cap.',
-      compStark3Title: 'Applications stay on Starknet L2',
-      compStark3Desc:
-        'Programmable privacy and high-throughput apps remain on L2 while settling ZK-STARK proofs directly onto the lean, auditable L1 vault.',
-      labTitle: 'Interactive Hash-Based Authorization & Deliberation Preview',
-      labBadge: 'LIVE WEB CRYPTO · SHA-256 COMMITMENT',
-      labPayloadLabel: 'Base-Layer Transfer Intent',
-      labDelayLabel: 'Deliberation Finality Delay (Rule 02)',
-      labKeyLeaf: 'Hash-Based Authorization Leaf (SHA-256)',
-      labKeyRoot: 'STARK Commitment Root (Payload + Delay Policy)',
-      labKeyFinality: 'Finality Window & Defense Status',
-      labFinalityInstant: 'Immediate finality · 0h intervention window · No Elliptic Curves',
-      labFinalityDelayed: (hours, timeStr) =>
-        `${hours}h cancellation guard · Finalizes ${timeStr} · Shor-immune hash scheme`,
-      sec03Kicker: 'DESIGN PRINCIPLES',
-      sec03Title: 'Four rules govern Starknet L1.',
-      sec03Sub:
-        'Lean, decentralized, and permissionless by construction — engineered so the protocol can adapt its cryptography without ever freezing your sovereignty.',
-      pillar1Title: 'Simplicity',
-      pillar1Desc:
-        'The base layer strictly holds and moves assets. Complex applications and financial services run on layers above it — keeping L1 small, leaving less code to attack and enabling rigorous verification.',
-      pillar1Spec: 'MINIMAL ATTACK SURFACE · L2 EXECUTION · ZK-STARK VERIFICATION',
-      pillar2Title: 'Deliberation',
-      pillar2Desc:
-        'You choose how long an outgoing transfer must wait before becoming final. If you detect an unauthorized move, that time-lock gives you the window to cancel it before funds leave your control.',
-      pillar2Spec: 'USER-DEFINED FINALITY DELAY · PRE-SETTLEMENT INTERVENTION',
-      pillar3Title: 'Agility',
-      pillar3Desc:
-        'The protocol natively supports multiple signature schemes. If any scheme ever comes under cryptographic threat, holders can transition cleanly to stronger schemes as research advances.',
-      pillar3Spec: 'CRYPTO-AGILE MULTI-SCHEME · FUTURE-PROOF UPGRADEABILITY',
-      pillar4Title: 'Vigilance',
-      pillar4Desc:
-        'Security teams can broadcast real-time cryptographic alerts. You decide which teams to trust and whether their warnings automatically extend delays on your pending transfers.',
-      pillar4Spec: 'OPT-IN SECURITY ALERTS · ADAPTIVE DEFENSIVE DELAYS',
-      sec04Kicker: 'DEPLOYMENT TIMELINE',
-      sec04Title: 'From governance signal to post-quantum mainnet.',
-      sec04Sub:
-        'Every milestone leading to an open-source, community-governed post-quantum base layer for STRK and settling L2s.',
-      statusCompleted: 'Completed',
-      statusInProgress: 'In Progress',
-      statusActive: 'Active Countdown',
-      statusUpcoming: 'Upcoming',
-      statusTarget: 'Mainnet Target',
-      rm1Date: 'Oct 15–22, 2026',
-      rm1Title: 'Community Snapshot Signal',
-      rm1Desc:
-        '93.52% of STRK voting power backed researching an independent, post-quantum Layer 1 settlement chain.',
-      rm2Date: 'Dec 03, 2026',
-      rm2Title: 'Vision Paper & 45-Day Countdown Announced',
-      rm2Desc:
-        'Eli Ben-Sasson and Starknet unveiled starknet.io/L1 and set a 45-day public testnet target alongside a Q1 2027 mainnet goal.',
-      rm3Date: 'Dec 2026',
-      rm3Title: 'Open-Source Repository & Technical Specs',
-      rm3Desc:
-        'Release of open-source testnet code and technical papers covering L1 architecture, STRK hard-cap supply rules, and governance votes.',
-      rm4Date: '~Jan 17, 2027',
-      rm4Title: 'Starknet L1 Public Testnet Target (45 Days)',
-      rm4Desc:
-        'Estimated 45 days after the Dec 3, 2026 announcement. Public testing of hash-based signatures, deliberation delays, and STARK verification.',
-      rm5Date: 'Early 2027',
-      rm5Title: 'Governance Vote & Starknet L2 Settlement',
-      rm5Desc:
-        'STRK holders vote on final mainnet parameters while Starknet L2 prepares ZK-STARK proof settlement onto the new L1.',
-      rm6Date: 'Q1 2027',
-      rm6Title: 'Starknet L1 Mainnet Launch',
-      rm6Desc:
-        'Starknet L1 becomes the post-quantum source of truth for STRK ownership, with declining issuance converging toward a hard cap.',
-      closingQuote:
-        '“The technology protecting your money may change many times in your lifetime. The decision about how to spend it should still be yours.”',
-      ctaVision: 'Explore Starknet L1 Vision ↗',
-      ctaTweet: 'Eli Ben-Sasson on X ↗',
-      footerDisclaimer:
-        "Community-built countdown tracker. The public testnet estimate adds exactly 45 days to Eli Ben-Sasson's December 3, 2026 16:39:49 UTC announcement (Jan 17, 2027 16:39:49 UTC), and the mainnet tab tracks the Q1 2027 target window (ending Mar 31, 2027). Proposed designs and launch targets remain subject to further development, audits, and STRK governance votes. Not financial or investment advice.",
+  const RULES = {
+    simplicity: {
+      title: 'RULE 01 · SIMPLICITY',
+      spec: 'L2 EXECUTION → L1 STARK VAULT',
+      caption:
+        'Execution scales on Starknet L2 while ZK-STARK validity proofs settle onto a lean, formally auditable L1 asset vault secured by STRK.',
+      svg: `<svg viewBox="0 0 420 116" fill="none" style="width:100%;height:auto;display:block;">
+        <rect x="8" y="14" width="166" height="88" rx="6" stroke="rgba(247,244,236,0.22)" fill="rgba(247,244,236,0.03)"/>
+        <text x="24" y="38" fill="#9ca4b0" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="1.4">STARKNET L2 LAYER</text>
+        <text x="24" y="60" fill="#f7f4ec" font-family="Space Grotesk, sans-serif" font-size="13.5" font-weight="600">Apps &amp; Privacy</text>
+        <text x="24" y="80" fill="#6f7886" font-family="JetBrains Mono, monospace" font-size="9.5">High throughput · Cairo</text>
+        <line x1="174" y1="58" x2="246" y2="58" stroke="#7ae1f5" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <polygon points="246,54 254,58 246,62" fill="#7ae1f5"/>
+        <text x="181" y="48" fill="#7ae1f5" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="0.8">ZK-STARK</text>
+        <rect x="256" y="22" width="156" height="72" rx="6" stroke="#e6b85c" stroke-opacity="0.58" fill="rgba(230,184,92,0.07)"/>
+        <text x="272" y="45" fill="#e6b85c" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="1.4">STARKNET L1 VAULT</text>
+        <text x="272" y="67" fill="#f7f4ec" font-family="Space Grotesk, sans-serif" font-size="13.5" font-weight="600">Custody &amp; STRK</text>
+        <text x="272" y="82" fill="#9ca4b0" font-family="JetBrains Mono, monospace" font-size="9.5">Minimal code · Hash-sig</text>
+      </svg>`,
     },
-    tr: {
-      pageTitle: 'Starknet L1 · Kuantum Dayanıklı Geri Sayım',
-      navManifesto: 'Vizyon',
-      navCrypto: 'PQAI Mimarisi',
-      navPillars: '4 Temel Kural',
-      navRoadmap: 'Yol Haritası',
-      navOfficial: 'starknet.io/L1',
-      metaTrack: 'PQAI TEMEL KATMANI',
-      metaAnnounced: '3 ARALIK 2026 DUYURUSU',
-      metaHorizon: '100 YILLIK GÜVENLİK',
-      heroTitleMain: 'Starknet L1',
-      heroTitleSub: 'Kuantum Sonrası, Yapay Zekaya Hazır.',
-      heroLead:
-        '<strong>STRK</strong> ve gerçek dünya varlıkları için bağımsız, hash tabanlı bir temel katman — varlıkları yüz yıl boyunca güvende tutmak için ZK-STARK doğrulamasıyla tasarlandı.',
-      tabTestnet: 'Açık Testnet',
-      tabTestnetTag: '45 GÜN',
-      tabMainnet: 'L1 MAINNET',
-      tabMainnetTag: 'Q1 2027',
-      tzLocal: 'YEREL',
-      unitDays: 'Gün',
-      unitHours: 'Saat',
-      unitMinutes: 'Dakika',
-      unitSeconds: 'Saniye',
-      progressCaptionTestnet: '3 Aralık 2026 duyurusundan bu yana geçen 45 günlük süreç',
-      progressCaptionMainnet: '3 Aralık 2026 duyurusundan Q1 2027 mainnet ufkuna ilerleme',
-      targetLabelTestnet: 'Tahmini Açık Testnet Hedefi (Eli duyurusu + 45 gün)',
-      targetLabelMainnet: 'Q1 2027 Mainnet Hedef Penceresi (Çeyrek Sonu)',
-      targetReachedTestnet: '45 günlük açık testnet hedefine ulaşıldı · resmi Starknet duyurularını kontrol edin',
-      targetReachedMainnet: 'Q1 2027 mainnet hedef penceresine ulaşıldı · resmi Starknet duyurularını kontrol edin',
-      dayCounter: (day, total) => `${String(day).padStart(2, '0')}. GÜN / ${total}`,
-      btnShareX: "X'te Paylaş",
-      btnCalendar: 'Takvime Ekle',
-      btnCopy: 'Linki Kopyala',
-      toastCopied: 'Geri sayım bağlantısı panoya kopyalandı',
-      toastCalendar: 'Takvim hatırlatıcısı (.ics) indirildi',
-      shareTweetTestnet: (d, h) =>
-        `Kuantuma dayanıklı Starknet L1 açık testnet hedefine ${d} gün ${h} saat kaldı! Hash tabanlı imzalar ve ZK-STARK ile 100 yıllık güvenlik. @Starknet @EliBenSasson`,
-      shareTweetMainnet: (d, h) =>
-        `Starknet L1 kuantum dayanıklı mainnet Q1 2027 hedef penceresinde ${d} gün ${h} saat kaldı. @Starknet @EliBenSasson`,
-      sig45: '3 Aralık 2026 duyurusundan itibaren açık testnet hedef süresi',
-      sigMainnet: 'Kuantuma dayanıklı Starknet L1 mainnet hedef penceresi',
-      sigVote: 'Bağımsız L1 araştırmasına destek veren STRK oy oranı (Ekim 2026)',
-      sigVolume: 'Haziran 2020’den beri STARK kanıtlarıyla korunan işlem hacmi',
-      sec01Kicker: 'KIRILMA NOKTASI',
-      sec01Title: 'Bildiğimizi sandığımız dünya sona erdi.',
-      sec01Sub:
-        'Yapay zeka hem matematiksel kırılımları hem de yazılım açıklarının keşfini hızlandırıyor. Eliptik eğri varsayımlarına dayalı finansal altyapı, tehdit gerçekleştikten sonra geçiş yapmayı bekleyemez.',
-      eliVisionQuote:
-        '“Ayaklarımın altından zeminin kaydığını hissediyorum; çünkü yapay zeka bir zamanlar kutsal saydığım matematik ve kod varsayımlarına meydan okuyor.”',
-      eliRole: 'StarkWare Kurucu Ortağı · ZK-STARK Eş Mucidi',
-      tweetBody:
-        '“Kariyerimi kriptografide geçirdim. Yapay zeka finansal sistemlerimizin güvenliğini zorluyor. Son 8 yıldır bu güne hazırlandık. <strong>45 gün içinde Starknet L1 testneti başlıyor: Varlıkları 100 yıl güvende tutacak kuantuma dayanıklı temel katman.</strong>”',
-      linkReadPost: 'X duyurusunu oku',
-      linkReadVision: 'L1 vizyon belgesini oku',
-      sec02Kicker: 'PQAI TEMELİ',
-      sec02Title: 'Neden bağımsız, hash tabanlı bir Layer 1?',
-      sec02Sub:
-        'Bir Layer 2 kendi cüzdanlarını güçlendirebilir ancak nihai mutabakat hâlâ ana ağın takvimine bağlı kalır. Bağımsız Starknet L1, STRK sahiplerine hem yürütme hem mutabakat katmanında yıllar öncesinden tam kuantum koruması sağlar.',
-      compLegacyLabel: 'Geleneksel Eliptik Eğri Ağları',
-      compLegacyTitle: 'Shor Algoritması ve Geçiş Gecikmesi Riski',
-      compLegacy1Title: 'Eliptik eğri imza varsayımları',
-      compLegacy1Desc:
-        'Kuantum algoritmaları açık anahtardan özel anahtar elde etmenin yolunu zaten gösteriyor; yapay zeka destekli iyileştirmeler donanım eşiğini beklenenden erken düşürebilir.',
-      compLegacy2Title: 'Yıllar süren ana ağ geçiş gecikmesi',
-      compLegacy2Desc:
-        'Ethereum çekirdek kuantum dönüşümü için 2029 sonunu hedefliyor. Beklenen her ay, uzun vadeli varlık sahiplerinin güvenli geçiş süresinden eksiliyor.',
-      compLegacy3Title: 'Karmaşık temel katman saldırı yüzeyi',
-      compLegacy3Desc:
-        'L1 üzerinde monolitik yürütme kod tabanını büyütür; yapay zeka açık keşfini hızlandırırken formal doğrulamayı zorlaştırır.',
-      compStarkLabel: 'Starknet L1 · Kuantum Sonrası Temel Katman',
-      compStarkTitle: 'Hash Tabanlı İmzalar ve ZK-STARK Mutabakatı',
-      compStark1Title: 'Başlangıçtan itibaren %100 hash tabanlı imza',
-      compStark1Desc:
-        'Temel katmandaki her imza kriptografik hash fonksiyonlarına dayanır — 2020’den beri STARK kanıtlarına güç veren kuantum dayanıklı matematik.',
-      compStark2Title: 'Üst sınırlı STRK ile bağımsız mutabakat',
-      compStark2Desc:
-        'STRK, hem L1 kasasını hem üzerindeki L2’leri güvence altına alan yerel varlık olur; ihraç oranı zamanla azalarak sabit bir arz tavanına yaklaşır.',
-      compStark3Title: 'Uygulamalar Starknet L2’de kalır',
-      compStark3Desc:
-        'Programlanabilir gizlilik ve ölçeklenebilir uygulamalar L2’de çalışmaya devam eder, ZK-STARK kanıtları yalın L1 katmanında doğrulanır.',
-      labTitle: 'Canlı Hash Tabanlı Yetkilendirme ve Düşünme Süresi Önizlemesi',
-      labBadge: 'CANLI WEB CRYPTO · SHA-256 TAAHHÜDÜ',
-      labPayloadLabel: 'Temel Katman Transfer Niyeti',
-      labDelayLabel: 'Düşünme Süresi / Kesinleşme Gecikmesi (Kural 02)',
-      labKeyLeaf: 'Hash Tabanlı İmza Yaprağı (SHA-256)',
-      labKeyRoot: 'STARK Taahhüt Kökü (İşlem + Gecikme Politikası)',
-      labKeyFinality: 'Kesinleşme Penceresi ve Savunma Durumu',
-      labFinalityInstant: 'Anında kesinleşme · 0 saat müdahale penceresi · Eliptik Eğri Yok',
-      labFinalityDelayed: (hours, timeStr) =>
-        `${hours} saat iptal kalkanı · Kesinleşme: ${timeStr} · Shor-dayanıklı hash şeması`,
-      sec03Kicker: 'TASARIM İLKELERİ',
-      sec03Title: 'Starknet L1’i yöneten dört temel kural.',
-      sec03Sub:
-        'Yalın, merkeziyetsiz ve izinsiz mimari — kriptografi değişirken paranız üzerindeki egemenliğiniz hiç kesintiye uğramasın diye tasarlandı.',
-      pillar1Title: 'Sadelik (Simplicity)',
-      pillar1Desc:
-        'Temel katman yalnızca varlıkları tutar ve taşır. Karmaşık uygulamalar ve finansal servisler üst katmanlarda çalışır; daha az kod, daha küçük saldırı yüzeyi ve sıkı denetim sağlar.',
-      pillar1Spec: 'MİNİMAL SALDIRI YÜZEYİ · L2 YÜRÜTME · ZK-STARK DOĞRULAMA',
-      pillar2Title: 'Düşünme Süresi (Deliberation)',
-      pillar2Desc:
-        'Bir transferin kesinleşmeden önce ne kadar bekleyeceğini siz belirlersiniz. Yetkisiz bir hareket fark ederseniz, varlıklar çıkmadan işlemi durdurma şansınız olur.',
-      pillar2Spec: 'KULLANICI TANIMLI GECİKME · KESİNLEŞME ÖNCESİ MÜDAHALE',
-      pillar3Title: 'Çeviklik (Agility)',
-      pillar3Desc:
-        'Protokol aynı anda birden fazla imza şemasını destekler. Bir algoritma tehdit altına girerse, sistem durmadan daha güçlü şemalara geçiş yapılabilir.',
-      pillar3Spec: 'ÇOKLU İMZA ŞEMASI · GELECEĞE UYUMLU KRİPTO-ÇEVİKLİK',
-      pillar4Title: 'Teyakkuz (Vigilance)',
-      pillar4Desc:
-        'Güvenlik ekipleri canlı tehdit uyarıları yayınlayabilir. Hangi ekiplere güveneceğinizi ve uyarılarının bekleyen transfer gecikmenizi otomatik uzatıp uzatmayacağını siz seçersiniz.',
-      pillar4Spec: 'İSTEĞE BAĞLI GÜVENLİK UYARILARI · ADAPTİF SAVUNMA GECİKMESİ',
-      sec04Kicker: 'YOL HARİTASI',
-      sec04Title: 'Topluluk oylamasından kuantum dayanıklı mainnete.',
-      sec04Sub:
-        'STRK ve üst katman ağlar için açık kaynaklı, topluluk yönetişimli kuantum dayanıklı L1’e giden kilometre taşları.',
-      statusCompleted: 'Tamamlandı',
-      statusInProgress: 'Devam Ediyor',
-      statusActive: 'Aktif Geri Sayım',
-      statusUpcoming: 'Yaklaşan',
-      statusTarget: 'Mainnet Hedefi',
-      rm1Date: '15–22 Eki 2026',
-      rm1Title: 'Topluluk Snapshot Oylaması',
-      rm1Desc:
-        'STRK oy gücünün %93,52’si bağımsız ve kuantuma dayanıklı bir Layer 1 mutabakat ağı araştırılmasını onayladı.',
-      rm2Date: '03 Ara 2026',
-      rm2Title: 'Vizyon Belgesi ve 45 Günlük Geri Sayım',
-      rm2Desc:
-        'Eli Ben-Sasson ve Starknet, starknet.io/L1 vizyonunu yayınlayarak 45 günlük açık testnet ve Q1 2027 mainnet hedefini açıkladı.',
-      rm3Date: 'Aralık 2026',
-      rm3Title: 'Açık Kaynak Kod ve Teknik Belgeler',
-      rm3Desc:
-        'Testnet reposunun açık kaynak olarak yayınlanması; L1 mimarisi, STRK sabit arz tavanı kuralları ve yönetişim oylamalarının paylaşılması.',
-      rm4Date: '~17 Oca 2027',
-      rm4Title: 'Starknet L1 Açık Testnet Hedefi (45 Gün)',
-      rm4Desc:
-        '3 Aralık 2026 duyurusundan tam 45 gün sonrası. Hash tabanlı imzalar, düşünme süresi kalkanı ve STARK doğrulamasının herkese açık testi.',
-      rm5Date: '2027 Başı',
-      rm5Title: 'Yönetişim Oylaması ve L2 Mutabakat Geçişi',
-      rm5Desc:
-        'STRK sahipleri nihai mainnet tasarımını oylar; Starknet L2, ZK-STARK kanıtlarını yeni L1 üzerinde doğrulamaya hazırlanır.',
-      rm6Date: 'Q1 2027',
-      rm6Title: 'Starknet L1 Mainnet Başlangıcı',
-      rm6Desc:
-        'Starknet L1, STRK sahipliğinin kuantum dayanıklı ana kayıt katmanı olur; ihraç oranı azalarak sabit arz üst sınırına yaklaşır.',
-      closingQuote:
-        '“Paranızı koruyan teknoloji ömrünüz boyunca birçok kez değişebilir. Onu nasıl harcayacağınıza dair karar ise her zaman size ait kalmalıdır.”',
-      ctaVision: 'Starknet L1 Vizyonunu İncele ↗',
-      ctaTweet: "Eli Ben-Sasson X Duyurusu ↗",
-      footerDisclaimer:
-        'Topluluk tarafından geliştirilen takip sayacıdır. Açık testnet tahmini, Eli Ben-Sasson’ın 3 Aralık 2026 16:39:49 UTC duyurusuna tam 45 gün eklenerek (17 Ocak 2027 16:39:49 UTC) hesaplanmıştır; mainnet sekmesi Q1 2027 hedef penceresini (31 Mart 2027 sonu) izler. Tasarımlar ve tarihler geliştirme, güvenlik denetimleri ve STRK yönetişim oylamalarına bağlı olarak değişebilir. Yatırım tavsiyesi değildir.',
+    deliberation: {
+      title: 'RULE 02 · DELIBERATION',
+      spec: 'USER-CONFIGURED FINALITY DELAY',
+      caption:
+        'Every holder sets their own finality time-lock. Unauthorized withdrawals stay reversible during your deliberation window before settlement locks.',
+      svg: `<svg viewBox="0 0 420 116" fill="none" style="width:100%;height:auto;display:block;">
+        <line x1="28" y1="62" x2="392" y2="62" stroke="rgba(247,244,236,0.18)" stroke-width="2"/>
+        <line x1="28" y1="62" x2="292" y2="62" stroke="#e6b85c" stroke-width="2.5"/>
+        <circle cx="28" cy="62" r="6" fill="#f7f4ec"/>
+        <circle cx="160" cy="62" r="6" fill="#e6b85c"/>
+        <circle cx="292" cy="62" r="6" fill="#7ae1f5"/>
+        <circle cx="392" cy="62" r="6" stroke="rgba(247,244,236,0.4)" fill="#050608" stroke-width="1.5"/>
+        <text x="14" y="40" fill="#9ca4b0" font-family="JetBrains Mono, monospace" font-size="9.5">SIGNED</text>
+        <text x="116" y="40" fill="#e6b85c" font-family="JetBrains Mono, monospace" font-size="9.5">CANCEL WINDOW</text>
+        <text x="268" y="40" fill="#7ae1f5" font-family="JetBrains Mono, monospace" font-size="9.5">FINAL</text>
+        <text x="116" y="90" fill="#6f7886" font-family="JetBrains Mono, monospace" font-size="9.5">0h → 72h holder-defined lock</text>
+      </svg>`,
+    },
+    agility: {
+      title: 'RULE 03 · AGILITY',
+      spec: 'MULTI-SCHEME CRYPTO-AGILITY',
+      caption:
+        'The base layer verifies multiple signature schemes concurrently. Rotate to newer post-quantum algorithms without disrupting live accounts or ownership.',
+      svg: `<svg viewBox="0 0 420 116" fill="none" style="width:100%;height:auto;display:block;">
+        <rect x="14" y="20" width="108" height="32" rx="4" stroke="#7ae1f5" stroke-opacity="0.65" fill="rgba(122,225,245,0.08)"/>
+        <text x="28" y="40" fill="#7ae1f5" font-family="JetBrains Mono, monospace" font-size="10">HASH-SIG-V1</text>
+        <rect x="14" y="64" width="108" height="32" rx="4" stroke="#e6b85c" stroke-opacity="0.55" fill="rgba(230,184,92,0.07)"/>
+        <text x="28" y="84" fill="#e6b85c" font-family="JetBrains Mono, monospace" font-size="10">STARK-SIG-V2</text>
+        <path d="M122 36 C168 36, 174 58, 224 58" stroke="#7ae1f5" stroke-opacity="0.65" stroke-width="1.3"/>
+        <path d="M122 80 C168 80, 174 58, 224 58" stroke="#e6b85c" stroke-opacity="0.65" stroke-width="1.3"/>
+        <rect x="226" y="30" width="180" height="56" rx="6" stroke="rgba(247,244,236,0.28)" fill="rgba(247,244,236,0.03)"/>
+        <text x="242" y="54" fill="#f7f4ec" font-family="Space Grotesk, sans-serif" font-size="13.5" font-weight="600">Unified Account State</text>
+        <text x="242" y="72" fill="#9ca4b0" font-family="JetBrains Mono, monospace" font-size="9.5">Zero-downtime scheme swap</text>
+      </svg>`,
+    },
+    vigilance: {
+      title: 'RULE 04 · VIGILANCE',
+      spec: 'OPT-IN SECURITY CONSORTIUM ALERTS',
+      caption:
+        'Subscribe to security research teams you trust. If a cryptographic vulnerability surfaces, their alert automatically extends your pending withdrawal delay.',
+      svg: `<svg viewBox="0 0 420 116" fill="none" style="width:100%;height:auto;display:block;">
+        <circle cx="64" cy="58" r="34" stroke="#ef5f53" stroke-opacity="0.32" stroke-width="1"/>
+        <circle cx="64" cy="58" r="22" stroke="#ef5f53" stroke-opacity="0.55" stroke-width="1.2"/>
+        <circle cx="64" cy="58" r="7" fill="#ef5f53"/>
+        <line x1="98" y1="58" x2="188" y2="58" stroke="#ef5f53" stroke-width="1.4" stroke-dasharray="4 3"/>
+        <rect x="190" y="24" width="216" height="68" rx="6" stroke="rgba(239,95,83,0.45)" fill="rgba(239,95,83,0.07)"/>
+        <text x="206" y="48" fill="#ef5f53" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="1">ALERT BROADCAST ACTIVE</text>
+        <text x="206" y="69" fill="#f7f4ec" font-family="Space Grotesk, sans-serif" font-size="13.5" font-weight="600">Pending Delay Auto-Extended</text>
+        <text x="206" y="83" fill="#9ca4b0" font-family="JetBrains Mono, monospace" font-size="9.5">+48h protective buffer engaged</text>
+      </svg>`,
     },
   };
 
-  // Application state
   const state = {
-    lang: resolveInitialLang(),
-    mode: 'testnet', // 'testnet' | 'mainnet'
-    tz: 'utc', // 'utc' | 'local'
+    mode: 'testnet',
+    tz: 'utc',
+    soundOn: false,
     delayHours: 24,
+    scheme: 'HASH-SIG-V1',
+    vigilanceOn: false,
+    lastSec: -1,
     lastRemaining: { d: 0, h: 0, m: 0, s: 0 },
-    pointer: { x: 0, y: 0, targetX: 0, targetY: 0 },
+    pointer: { x: 0, y: 0, tx: 0, ty: 0 },
+    sim: {
+      phase: 'idle', // 'idle' | 'attacking' | 'resolved'
+      startMs: 0,
+      shards: [],
+    },
   };
 
-  function resolveInitialLang() {
-    const param = new URLSearchParams(window.location.search).get('lang');
-    if (param === 'tr' || param === 'en') return param;
-    try {
-      const saved = window.localStorage.getItem('starknet_l1_lang');
-      if (saved === 'tr' || saved === 'en') return saved;
-    } catch (_) {
-      // Ignore storage access restrictions
-    }
-    const navLang = (navigator.language || '').toLowerCase();
-    return navLang.startsWith('tr') ? 'tr' : 'en';
-  }
-
-  // DOM references
   const dom = {
-    days: document.getElementById('cd-days'),
-    hours: document.getElementById('cd-hours'),
-    minutes: document.getElementById('cd-minutes'),
-    seconds: document.getElementById('cd-seconds'),
-    progressBar: document.getElementById('progress-bar'),
-    progressFill: document.getElementById('progress-fill'),
-    progressPct: document.getElementById('progress-pct'),
-    progressCaption: document.getElementById('progress-caption'),
-    targetLabel: document.getElementById('target-label'),
-    targetTime: document.getElementById('target-time'),
-    dayCounter: document.getElementById('day-counter'),
-    dialSubsecond: document.getElementById('dial-subsecond'),
+    header: document.getElementById('site-header'),
+    scrollProgress: document.getElementById('scroll-progress'),
+    heroSculptureWrap: document.getElementById('hero-sculpture-wrap'),
+    heroCanvas: document.getElementById('hero-orbital-canvas'),
+    soundToggle: document.getElementById('sound-toggle'),
+    soundLabel: document.getElementById('sound-label'),
+    soundWavePath: document.getElementById('sound-wave-path'),
     tabTestnet: document.getElementById('tab-testnet'),
     tabMainnet: document.getElementById('tab-mainnet'),
     tzUtc: document.getElementById('tz-utc'),
     tzLocal: document.getElementById('tz-local'),
-    langEn: document.getElementById('lang-en'),
-    langTr: document.getElementById('lang-tr'),
+    epochTag: document.getElementById('epoch-tag'),
+    cdDays: document.getElementById('cd-days'),
+    cdHours: document.getElementById('cd-hours'),
+    cdMinutes: document.getElementById('cd-minutes'),
+    cdSeconds: document.getElementById('cd-seconds'),
+    cdMs: document.getElementById('cd-ms'),
+    meterCaption: document.getElementById('meter-caption'),
+    meterPct: document.getElementById('meter-pct'),
+    meterBar: document.getElementById('meter-bar'),
+    meterFill: document.getElementById('meter-fill'),
+    meterSweep: document.getElementById('meter-sweep'),
+    targetKicker: document.getElementById('target-kicker'),
+    targetTime: document.getElementById('target-time'),
     btnShareX: document.getElementById('btn-share-x'),
     btnCalendar: document.getElementById('btn-calendar'),
-    btnCopyLink: document.getElementById('btn-copy-link'),
-    labPayload: document.getElementById('lab-payload'),
-    labLeafHash: document.getElementById('lab-leaf-hash'),
-    labRootHash: document.getElementById('lab-root-hash'),
-    labFinalityStatus: document.getElementById('lab-finality-status'),
-    delayButtons: Array.from(document.querySelectorAll('.delay-btn')),
+    btnCopy: document.getElementById('btn-copy'),
+    simEcdsaCanvas: document.getElementById('sim-ecdsa-canvas'),
+    simStarkCanvas: document.getElementById('sim-stark-canvas'),
+    statusEcdsa: document.getElementById('status-ecdsa'),
+    statusStark: document.getElementById('status-stark'),
+    btnRunAttack: document.getElementById('btn-run-attack'),
+    btnResetAttack: document.getElementById('btn-reset-attack'),
+    ruleButtons: Array.from(document.querySelectorAll('.rule-btn')),
+    blueprintTitle: document.getElementById('blueprint-title'),
+    blueprintSpec: document.getElementById('blueprint-spec'),
+    blueprintDiagram: document.getElementById('blueprint-diagram'),
+    blueprintCaption: document.getElementById('blueprint-caption'),
+    vaultPayload: document.getElementById('vault-payload'),
+    delayButtons: Array.from(document.querySelectorAll('[data-delay]')),
+    schemeButtons: Array.from(document.querySelectorAll('[data-scheme]')),
+    btnVigilance: document.getElementById('btn-vigilance'),
+    vaultLeaf: document.getElementById('vault-leaf'),
+    vaultRoot: document.getElementById('vault-root'),
+    vaultPolicy: document.getElementById('vault-policy'),
     toast: document.getElementById('toast'),
-    canvas: document.getElementById('chronometer-canvas'),
   };
 
-  let toastTimer = null;
-  function showToast(message) {
-    if (!dom.toast) return;
-    dom.toast.textContent = message;
-    dom.toast.classList.add('is-visible');
-    window.clearTimeout(toastTimer);
-    toastTimer = window.setTimeout(() => {
-      dom.toast.classList.remove('is-visible');
-    }, 2600);
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  // ========================================================================
+  // WEB AUDIO PRECISION MECHANICAL ESCAPEMENT TICK (Optional, User-Toggled)
+  // ========================================================================
+  let audioCtx = null;
+
+  function playMechanicalTick() {
+    if (!state.soundOn) return;
+    try {
+      if (!audioCtx) {
+        const AudioCtor = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtor) return;
+        audioCtx = new AudioCtor();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      const filter = audioCtx.createBiquadFilter();
+
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(3400, now);
+      osc.frequency.exponentialRampToValueAtTime(920, now + 0.018);
+
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(2600, now);
+      filter.Q.setValueAtTime(3.2, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(0.055, now + 0.002);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.022);
+
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.025);
+    } catch (_) {
+      // Ignore audio errors if blocked
+    }
   }
 
-  // Format date in UTC or user local time for current language
+  // ========================================================================
+  // ROLLING 3D ODOMETER DIGITS
+  // ========================================================================
+  function renderOdometer(container, valueStr, animate) {
+    if (!container) return;
+    const prevStr = container.dataset.val || '';
+    if (prevStr === valueStr) return;
+    container.dataset.val = valueStr;
+
+    const chars = valueStr.split('');
+    const existingSlots = Array.from(container.children);
+
+    if (existingSlots.length !== chars.length || !animate || reducedMotion.matches) {
+      container.innerHTML = chars
+        .map(
+          (ch) =>
+            `<span class="digit-slot"><span class="digit-current">${ch}</span></span>`
+        )
+        .join('');
+      return;
+    }
+
+    chars.forEach((ch, idx) => {
+      const slot = existingSlots[idx];
+      const currentEl = slot.querySelector('.digit-current');
+      if (!currentEl || currentEl.textContent === ch) return;
+
+      const oldChar = currentEl.textContent;
+      slot.innerHTML =
+        `<span class="digit-prev" aria-hidden="true">${oldChar}</span>` +
+        `<span class="digit-current is-entering">${ch}</span>`;
+    });
+  }
+
   function formatDateTime(ms) {
-    const locale = state.lang === 'tr' ? 'tr-TR' : 'en-GB';
     const isUtc = state.tz === 'utc';
     const d = new Date(ms);
-
-    const datePart = new Intl.DateTimeFormat(locale, {
+    const datePart = new Intl.DateTimeFormat('en-GB', {
       day: '2-digit',
       month: 'short',
       year: 'numeric',
       timeZone: isUtc ? 'UTC' : undefined,
     }).format(d);
 
-    const timePart = new Intl.DateTimeFormat(locale, {
+    const timePart = new Intl.DateTimeFormat('en-GB', {
       hour: '2-digit',
       minute: '2-digit',
       second: '2-digit',
@@ -412,123 +263,420 @@
       timeZone: isUtc ? 'UTC' : undefined,
     }).format(d);
 
-    let zoneLabel = 'UTC';
+    let zone = 'UTC';
     if (!isUtc) {
       try {
-        const parts = new Intl.DateTimeFormat(locale, {
+        const parts = new Intl.DateTimeFormat('en-GB', {
           timeZoneName: 'short',
         }).formatToParts(d);
-        const tzPart = parts.find((p) => p.type === 'timeZoneName');
-        zoneLabel = tzPart ? tzPart.value : 'LOCAL';
+        const found = parts.find((p) => p.type === 'timeZoneName');
+        zone = found ? found.value : 'LOCAL';
       } catch (_) {
-        zoneLabel = 'LOCAL';
+        zone = 'LOCAL';
       }
     }
-
-    return `${datePart} · ${timePart} ${zoneLabel}`;
+    return `${datePart} · ${timePart} ${zone}`;
   }
 
-  // Apply active language across static & dynamic strings
-  function applyLanguage() {
-    const dict = I18N[state.lang];
-    document.documentElement.lang = state.lang;
-    document.title = dict.pageTitle;
-
-    document.querySelectorAll('[data-i18n]').forEach((el) => {
-      const key = el.getAttribute('data-i18n');
-      const val = dict[key];
-      if (typeof val !== 'string') return;
-      if (val.includes('<strong>')) {
-        el.innerHTML = val;
-      } else {
-        el.textContent = val;
-      }
-    });
-
-    dom.langEn.setAttribute('aria-pressed', String(state.lang === 'en'));
-    dom.langTr.setAttribute('aria-pressed', String(state.lang === 'tr'));
-
-    updateCountdown(true);
-    updateHashLab();
-  }
-
-  // Update individual digit cell with subtle tick animation
-  function setDigit(el, value, animate) {
-    const formatted = String(value).padStart(2, '0');
-    if (el.textContent === formatted) return;
-    el.textContent = formatted;
-    if (animate) {
-      el.classList.add('is-ticking');
-      window.setTimeout(() => el.classList.remove('is-ticking'), 140);
-    }
-  }
-
-  function updateCountdown(forceLabelRefresh = false) {
-    const dict = I18N[state.lang];
+  function updateChronometer(nowMs, forceStatic = false) {
     const cfg = TARGETS[state.mode];
-    const now = Date.now();
-    const diffMs = Math.max(0, cfg.ms - now);
-    const totalSec = Math.ceil(diffMs / 1000);
+    const diffMs = Math.max(0, cfg.ms - nowMs);
+    const totalSec = Math.floor(diffMs / 1000);
+    const msPart = diffMs % 1000;
 
     const days = Math.floor(totalSec / 86400);
     const hours = Math.floor((totalSec % 86400) / 3600);
     const minutes = Math.floor((totalSec % 3600) / 60);
     const seconds = totalSec % 60;
 
-    const animate = !forceLabelRefresh;
-    setDigit(dom.days, days, animate);
-    setDigit(dom.hours, hours, animate);
-    setDigit(dom.minutes, minutes, animate);
-    setDigit(dom.seconds, seconds, animate);
+    const animate = !forceStatic;
+    renderOdometer(dom.cdDays, String(days).padStart(2, '0'), animate);
+    renderOdometer(dom.cdHours, String(hours).padStart(2, '0'), animate);
+    renderOdometer(dom.cdMinutes, String(minutes).padStart(2, '0'), animate);
+    renderOdometer(dom.cdSeconds, String(seconds).padStart(2, '0'), animate);
 
-    state.lastRemaining = { d: days, h: hours, m: minutes, s: seconds };
-
-    const spanMs = cfg.ms - ANNOUNCEMENT_MS;
-    const elapsedRatio = Math.min(1, Math.max(0, (now - ANNOUNCEMENT_MS) / spanMs));
-    const elapsedPct = (elapsedRatio * 100).toFixed(2);
-    const currentDay = Math.min(
-      cfg.totalDays,
-      Math.max(1, Math.floor((now - ANNOUNCEMENT_MS) / 86400000) + 1)
-    );
-
-    dom.progressFill.style.width = `${elapsedPct}%`;
-    dom.progressPct.textContent = `${elapsedPct}%`;
-    dom.progressBar.setAttribute('aria-valuenow', elapsedPct);
-    dom.dayCounter.textContent = dict.dayCounter(currentDay, cfg.totalDays);
-
-    dom.progressCaption.textContent =
-      state.mode === 'testnet' ? dict.progressCaptionTestnet : dict.progressCaptionMainnet;
-
-    if (totalSec > 0) {
-      dom.targetLabel.textContent =
-        state.mode === 'testnet' ? dict.targetLabelTestnet : dict.targetLabelMainnet;
-    } else {
-      dom.targetLabel.textContent =
-        state.mode === 'testnet' ? dict.targetReachedTestnet : dict.targetReachedMainnet;
+    if (dom.cdMs) {
+      dom.cdMs.textContent = `.${String(msPart).padStart(3, '0')}`;
     }
 
-    dom.targetTime.dateTime = cfg.iso;
-    dom.targetTime.textContent = formatDateTime(cfg.ms);
+    if (seconds !== state.lastSec) {
+      if (state.lastSec !== -1 && diffMs > 0) {
+        playMechanicalTick();
+      }
+      state.lastSec = seconds;
+      state.lastRemaining = { d: days, h: hours, m: minutes, s: seconds };
+
+      const span = cfg.ms - ANNOUNCEMENT_MS;
+      const ratio = Math.min(1, Math.max(0, (nowMs - ANNOUNCEMENT_MS) / span));
+      const pctStr = (ratio * 100).toFixed(3);
+      const currentDay = Math.min(
+        cfg.totalDays,
+        Math.max(1, Math.floor((nowMs - ANNOUNCEMENT_MS) / 86400000) + 1)
+      );
+
+      dom.epochTag.textContent = `DAY ${String(currentDay).padStart(2, '0')} / ${cfg.totalDays}`;
+      dom.meterCaption.textContent = cfg.caption;
+      dom.meterPct.textContent = `${pctStr}%`;
+      dom.meterFill.style.width = `${pctStr}%`;
+      dom.meterBar.setAttribute('aria-valuenow', pctStr);
+      dom.targetKicker.textContent = diffMs > 0 ? cfg.kicker : cfg.reached;
+      dom.targetTime.dateTime = cfg.iso;
+      dom.targetTime.textContent = formatDateTime(cfg.ms);
+    }
+
+    // Smooth sub-second optical sweep along the meter bar
+    if (dom.meterSweep && dom.meterBar && !reducedMotion.matches) {
+      const trackW = dom.meterBar.clientWidth || 600;
+      const sweepRatio = (nowMs % 1000) / 1000;
+      dom.meterSweep.style.transform = `translateX(${sweepRatio * (trackW + 72) - 72}px)`;
+    }
   }
 
-  function scheduleNextTick() {
+  // ========================================================================
+  // HERO FULL-BLEED 60FPS ORBITAL OPTICS & LIGHT FILAMENTS CANVAS
+  // ========================================================================
+  let heroCtx = null;
+  let heroW = 0;
+  let heroH = 0;
+  const lightMotes = Array.from({ length: 28 }, (_, i) => ({
+    offset: (Math.random() - 0.5) * 44,
+    y: Math.random(),
+    speed: 0.00018 + Math.random() * 0.00028,
+    size: 0.9 + (i % 3) * 0.55,
+    alpha: 0.25 + Math.random() * 0.5,
+  }));
+
+  function resizeHeroCanvas() {
+    if (!dom.heroCanvas) return;
+    const rect = dom.heroCanvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    heroW = rect.width;
+    heroH = rect.height;
+    dom.heroCanvas.width = Math.round(heroW * dpr);
+    dom.heroCanvas.height = Math.round(heroH * dpr);
+    heroCtx = dom.heroCanvas.getContext('2d');
+    if (heroCtx) heroCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function drawHeroOptics(nowMs) {
+    if (!heroCtx || !heroW || !heroH) return;
+    const ctx = heroCtx;
+    ctx.clearRect(0, 0, heroW, heroH);
+
+    // Smooth pointer parallax easing
+    state.pointer.x += (state.pointer.tx - state.pointer.x) * 0.06;
+    state.pointer.y += (state.pointer.ty - state.pointer.y) * 0.06;
+
+    if (dom.heroSculptureWrap && !reducedMotion.matches) {
+      dom.heroSculptureWrap.style.transform = `translate3d(${state.pointer.x * -14}px, ${state.pointer.y * -10}px, 0)`;
+    }
+
+    const cx = heroW * 0.5 + state.pointer.x * 10;
+    const cy = heroH * 0.36 + state.pointer.y * 8;
+    const baseR = Math.min(heroW * 0.42, heroH * 0.42, 420);
+
+    ctx.save();
+    ctx.translate(cx, cy);
+
+    // Outer calibrated horological orbital arc (tilted elliptical perspective matching vault ring)
+    const tiltY = 0.44;
     const cfg = TARGETS[state.mode];
-    const now = Date.now();
-    const delay = ((cfg.ms - now) % 1000 + 1000) % 1000 || 1000;
-    window.setTimeout(() => {
-      updateCountdown(false);
-      scheduleNextTick();
-    }, Math.min(delay + 15, 1000));
+    const progress = Math.min(1, Math.max(0.02, (nowMs - ANNOUNCEMENT_MS) / (cfg.ms - ANNOUNCEMENT_MS)));
+
+    // Subtle brushed-gold equatorial ring
+    ctx.strokeStyle = 'rgba(230, 184, 92, 0.16)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, baseR * 1.18, baseR * 1.18 * tiltY, 0, 0, Math.PI * 2);
+    ctx.stroke();
+
+    // Precision tick marks around outer elliptical ring
+    for (let i = 0; i < 72; i++) {
+      const a = (i / 72) * Math.PI * 2;
+      const major = i % 6 === 0;
+      const r1 = baseR * (major ? 1.13 : 1.155);
+      const r2 = baseR * 1.18;
+      ctx.strokeStyle = major
+        ? 'rgba(230, 184, 92, 0.36)'
+        : 'rgba(247, 244, 236, 0.11)';
+      ctx.lineWidth = major ? 1.2 : 0.8;
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(a) * r1, Math.sin(a) * r1 * tiltY);
+      ctx.lineTo(Math.cos(a) * r2, Math.sin(a) * r2 * tiltY);
+      ctx.stroke();
+    }
+
+    // Glacial cyan orbital progress filament
+    const startA = -Math.PI * 0.5;
+    const endA = startA + Math.PI * 2 * progress;
+    ctx.strokeStyle = 'rgba(122, 225, 245, 0.72)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, baseR * 1.05, baseR * 1.05 * tiltY, 0, startA, endA);
+    ctx.stroke();
+
+    // Live sweeping gold chronometer marker orbiting the ellipse every 60 seconds
+    const secAngle = reducedMotion.matches
+      ? -Math.PI * 0.25
+      : ((nowMs % 60000) / 60000) * Math.PI * 2 - Math.PI * 0.5;
+    const mx = Math.cos(secAngle) * baseR * 1.18;
+    const my = Math.sin(secAngle) * baseR * 1.18 * tiltY;
+
+    const glow = ctx.createRadialGradient(mx, my, 0, mx, my, 18);
+    glow.addColorStop(0, 'rgba(245, 211, 128, 0.95)');
+    glow.addColorStop(0.4, 'rgba(230, 184, 92, 0.35)');
+    glow.addColorStop(1, 'rgba(230, 184, 92, 0)');
+    ctx.fillStyle = glow;
+    ctx.beginPath();
+    ctx.arc(mx, my, 18, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#fff5d6';
+    ctx.beginPath();
+    ctx.arc(mx, my, 3.2, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Gentle rising cryogenic optical motes near the vertical beam axis
+    if (!reducedMotion.matches) {
+      lightMotes.forEach((m) => {
+        m.y -= m.speed * 16;
+        if (m.y < 0) m.y = 1;
+        const px = m.offset + Math.sin(nowMs * 0.001 + m.offset) * 6;
+        const py = (m.y - 0.55) * heroH * 0.62;
+        const fade = Math.sin(m.y * Math.PI);
+        ctx.fillStyle = `rgba(122, 225, 245, ${m.alpha * fade * 0.65})`;
+        ctx.beginPath();
+        ctx.arc(px, py, m.size, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+
+    ctx.restore();
   }
 
-  // Pure-JS SHA-256 fallback if SubtleCrypto is unavailable on insecure origins
+  // ========================================================================
+  // INTERACTIVE SHOR'S QUANTUM ATTACK SIMULATOR (2 LIVE CANVASES)
+  // ========================================================================
+  let ecdsaCtx = null;
+  let starkCtx = null;
+  let simW = 0;
+  let simH = 0;
+
+  function resizeSimCanvases() {
+    if (!dom.simEcdsaCanvas || !dom.simStarkCanvas) return;
+    const rect = dom.simEcdsaCanvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    simW = rect.width;
+    simH = rect.height;
+
+    [dom.simEcdsaCanvas, dom.simStarkCanvas].forEach((c) => {
+      c.width = Math.round(simW * dpr);
+      c.height = Math.round(simH * dpr);
+    });
+    ecdsaCtx = dom.simEcdsaCanvas.getContext('2d');
+    starkCtx = dom.simStarkCanvas.getContext('2d');
+    if (ecdsaCtx) ecdsaCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (starkCtx) starkCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function initShards() {
+    state.sim.shards = Array.from({ length: 24 }, (_, i) => {
+      const a = (i / 24) * Math.PI * 2;
+      return {
+        angle: a,
+        speed: 0.7 + Math.random() * 1.4,
+        rot: (Math.random() - 0.5) * 0.08,
+        len: 10 + Math.random() * 16,
+      };
+    });
+  }
+
+  function triggerQuantumAttack() {
+    state.sim.phase = 'attacking';
+    state.sim.startMs = performance.now();
+    initShards();
+    dom.statusEcdsa.className = 'chamber-status';
+    dom.statusStark.className = 'chamber-status';
+    dom.statusEcdsa.textContent = 'INCOMING QUANTUM PERIOD-FINDING WAVE · ANALYZING PUBLIC KEY...';
+    dom.statusStark.textContent = 'INCOMING QUANTUM WAVE · HASH PREIMAGE BARRIER ENGAGED...';
+  }
+
+  function resetQuantumAttack() {
+    state.sim.phase = 'idle';
+    dom.statusEcdsa.className = 'chamber-status';
+    dom.statusStark.className = 'chamber-status';
+    dom.statusEcdsa.textContent = 'STANDBY · PUBLIC KEY EXPOSED TO QUANTUM PERIOD-FINDING';
+    dom.statusStark.textContent = 'STANDBY · 256-BIT HASH-BASED SIGNATURE LATTICE ARMED';
+  }
+
+  function drawSimChambers(nowPerf) {
+    if (!ecdsaCtx || !starkCtx || !simW || !simH) return;
+    const t = nowPerf * 0.001;
+    const elapsed = state.sim.phase === 'idle' ? 0 : (nowPerf - state.sim.startMs) / 1000;
+    const waveX = state.sim.phase === 'idle' ? -100 : Math.min(simW * 1.25, elapsed * simW * 0.45);
+    const impact = state.sim.phase !== 'idle' && waveX >= simW * 0.5;
+    const postImpact = impact ? Math.max(0, elapsed - (simW * 0.5) / (simW * 0.45)) : 0;
+
+    // Update text status once wave hits center
+    if (state.sim.phase === 'attacking' && postImpact > 0.35) {
+      state.sim.phase = 'resolved';
+      dom.statusEcdsa.className = 'chamber-status is-compromised';
+      dom.statusEcdsa.textContent =
+        'COMPROMISED · PRIVATE KEY DERIVED FROM PUBLIC KEY (SHOR BREAK)';
+      dom.statusStark.className = 'chamber-status is-defended';
+      dom.statusStark.textContent =
+        'IMPENETRABLE · HASH PREIMAGE RESISTANCE INTACT (256-BIT PQ SAFE)';
+    }
+
+    // ---- LEFT CHAMBER: LEGACY ECDSA ----
+    const ctxE = ecdsaCtx;
+    ctxE.clearRect(0, 0, simW, simH);
+    const cx = simW * 0.5;
+    const cy = simH * 0.5;
+    const r = Math.min(simW, simH) * 0.31;
+
+    // Quantum wave sweep across left chamber
+    if (state.sim.phase !== 'idle' && elapsed < 3.4) {
+      const wg = ctxE.createLinearGradient(waveX - 48, 0, waveX + 8, 0);
+      wg.addColorStop(0, 'rgba(239, 95, 83, 0)');
+      wg.addColorStop(0.85, 'rgba(239, 95, 83, 0.35)');
+      wg.addColorStop(1, 'rgba(255, 165, 155, 0.85)');
+      ctxE.fillStyle = wg;
+      ctxE.fillRect(waveX - 48, 0, 56, simH);
+    }
+
+    ctxE.save();
+    ctxE.translate(cx, cy);
+
+    if (!impact) {
+      // Intact elliptic-curve torus
+      for (let i = 0; i < 6; i++) {
+        ctxE.strokeStyle = `rgba(247, 244, 236, ${0.14 + i * 0.06})`;
+        ctxE.lineWidth = 1.2;
+        ctxE.beginPath();
+        ctxE.ellipse(0, 0, r, r * (0.36 + i * 0.1), t * 0.5 + i * 0.4, 0, Math.PI * 2);
+        ctxE.stroke();
+      }
+      ctxE.fillStyle = 'rgba(247, 244, 236, 0.8)';
+      ctxE.font = '500 10px "JetBrains Mono", monospace';
+      ctxE.textAlign = 'center';
+      ctxE.fillText('ECDSA KEY', 0, 4);
+    } else {
+      // Fractured crimson shards radiating outward
+      const spread = Math.min(1, postImpact * 0.9);
+      state.sim.shards.forEach((sh) => {
+        const dist = r * (0.55 + spread * sh.speed * 0.95);
+        const sx = Math.cos(sh.angle + postImpact * 0.3) * dist;
+        const sy = Math.sin(sh.angle + postImpact * 0.3) * dist * 0.72;
+        ctxE.save();
+        ctxE.translate(sx, sy);
+        ctxE.rotate(sh.angle + postImpact * sh.rot * 35);
+        ctxE.strokeStyle = `rgba(239, 95, 83, ${Math.max(0.18, 0.9 - spread * 0.45)})`;
+        ctxE.lineWidth = 1.5;
+        ctxE.beginPath();
+        ctxE.moveTo(-sh.len * 0.5, 0);
+        ctxE.lineTo(sh.len * 0.5, 0);
+        ctxE.stroke();
+        ctxE.restore();
+      });
+
+      ctxE.fillStyle = '#ef5f53';
+      ctxE.font = '600 11px "JetBrains Mono", monospace';
+      ctxE.textAlign = 'center';
+      ctxE.fillText('KEY EXTRACTED', 0, -4);
+      ctxE.fillStyle = 'rgba(239, 95, 83, 0.78)';
+      ctxE.font = '400 9.5px "JetBrains Mono", monospace';
+      ctxE.fillText('0x9f4a...d21c [FORGED]', 0, 12);
+    }
+    ctxE.restore();
+
+    // ---- RIGHT CHAMBER: STARKNET L1 HASH VAULT ----
+    const ctxS = starkCtx;
+    ctxS.clearRect(0, 0, simW, simH);
+
+    // Incoming wave stops & refracts cleanly at the outer hash lattice boundary
+    const shieldX = cx - r * 1.08;
+    if (state.sim.phase !== 'idle' && elapsed < 3.4) {
+      const clampedX = Math.min(waveX, shieldX);
+      const fadeWave = impact ? Math.max(0, 1 - postImpact * 1.1) : 1;
+      if (fadeWave > 0.02) {
+        const wg = ctxS.createLinearGradient(clampedX - 48, 0, clampedX + 6, 0);
+        wg.addColorStop(0, 'rgba(122, 225, 245, 0)');
+        wg.addColorStop(0.85, `rgba(122, 225, 245, ${0.32 * fadeWave})`);
+        wg.addColorStop(1, `rgba(245, 211, 128, ${0.8 * fadeWave})`);
+        ctxS.fillStyle = wg;
+        ctxS.fillRect(clampedX - 48, 0, 54, simH);
+      }
+    }
+
+    ctxS.save();
+    ctxS.translate(cx, cy);
+
+    // Impact deflection ripples in cryo-cyan
+    if (impact && postImpact < 2.2) {
+      for (let k = 0; k < 2; k++) {
+        const prog = Math.max(0, Math.min(1, (postImpact - k * 0.28) * 0.85));
+        if (prog > 0 && prog < 1) {
+          ctxS.strokeStyle = `rgba(122, 225, 245, ${(1 - prog) * 0.75})`;
+          ctxS.lineWidth = 1.8;
+          ctxS.beginPath();
+          ctxS.arc(0, 0, r * (1.02 + prog * 0.55), 0, Math.PI * 2);
+          ctxS.stroke();
+        }
+      }
+    }
+
+    // Concentric brushed-gold & cryo-cyan Merkle-STARK octagon fortress
+    const rot = reducedMotion.matches ? 0 : t * 0.22;
+    [1.05, 0.76].forEach((scale, layerIdx) => {
+      ctxS.save();
+      ctxS.rotate(layerIdx === 0 ? rot : -rot * 1.3);
+      const rad = r * scale;
+      ctxS.strokeStyle =
+        layerIdx === 0
+          ? impact
+            ? 'rgba(122, 225, 245, 0.92)'
+            : 'rgba(122, 225, 245, 0.55)'
+          : 'rgba(230, 184, 92, 0.72)';
+      ctxS.lineWidth = layerIdx === 0 ? 1.6 : 1.25;
+      ctxS.beginPath();
+      for (let i = 0; i <= 8; i++) {
+        const a = (i / 8) * Math.PI * 2;
+        const x = Math.cos(a) * rad;
+        const y = Math.sin(a) * rad;
+        if (i === 0) ctxS.moveTo(x, y);
+        else ctxS.lineTo(x, y);
+      }
+      ctxS.stroke();
+
+      for (let i = 0; i < 8; i++) {
+        const a = (i / 8) * Math.PI * 2;
+        ctxS.fillStyle = layerIdx === 0 ? '#7ae1f5' : '#e6b85c';
+        ctxS.beginPath();
+        ctxS.arc(Math.cos(a) * rad, Math.sin(a) * rad, 2.5, 0, Math.PI * 2);
+        ctxS.fill();
+      }
+      ctxS.restore();
+    });
+
+    // Vault core label
+    ctxS.fillStyle = impact ? '#7ae1f5' : '#f5d380';
+    ctxS.font = '600 10.5px "JetBrains Mono", monospace';
+    ctxS.textAlign = 'center';
+    ctxS.fillText(impact ? 'VAULT INTACT' : 'STARK HASH', 0, 4);
+    ctxS.restore();
+  }
+
+  // ========================================================================
+  // LIVE WEB CRYPTO SHA-256 VAULT SANDBOX
+  // ========================================================================
   function sha256Fallback(ascii) {
-    const rightRotate = (value, amount) => (value >>> amount) | (value << (32 - amount));
-    const maxWord = Math.pow(2, 32);
-    let result = '';
-    const words = [];
-    const asciiBitLength = ascii.length * 8;
-    const hash = [
+    const rr = (v, a) => (v >>> a) | (v << (32 - a));
+    const maxW = Math.pow(2, 32);
+    let out = '';
+    const w = [];
+    const bitLen = ascii.length * 8;
+    const h = [
       0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a,
       0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19,
     ];
@@ -542,56 +690,48 @@
       0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
       0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2,
     ];
-
-    let str = unescape(encodeURIComponent(ascii));
-    str += '\x80';
+    let str = unescape(encodeURIComponent(ascii)) + '\x80';
     while ((str.length % 64) - 56) str += '\x00';
-    for (let i = 0; i < str.length; i++) {
-      words[i >> 2] |= str.charCodeAt(i) << (((3 - i) % 4) * 8);
-    }
-    words[words.length] = (asciiBitLength / maxWord) | 0;
-    words[words.length] = asciiBitLength;
-
-    for (let j = 0; j < words.length; ) {
-      const w = words.slice(j, (j += 16));
-      const oldHash = hash.slice(0);
+    for (let i = 0; i < str.length; i++) w[i >> 2] |= str.charCodeAt(i) << (((3 - i) % 4) * 8);
+    w.push((bitLen / maxW) | 0, bitLen);
+    for (let j = 0; j < w.length; ) {
+      const chunk = w.slice(j, (j += 16));
+      const prev = h.slice(0);
       for (let i = 0; i < 64; i++) {
-        const w15 = w[i - 15];
-        const w2 = w[i - 2];
-        const a = hash[0];
-        const e = hash[4];
-        const temp1 =
-          hash[7] +
-          (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) +
-          ((e & hash[5]) ^ (~e & hash[6])) +
+        const w15 = chunk[i - 15];
+        const w2 = chunk[i - 2];
+        const a = h[0];
+        const e = h[4];
+        const t1 =
+          h[7] +
+          (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25)) +
+          ((e & h[5]) ^ (~e & h[6])) +
           k[i] +
-          (w[i] =
+          (chunk[i] =
             i < 16
-              ? w[i]
-              : (w[i - 16] +
-                  (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) +
-                  w[i - 7] +
-                  (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) |
+              ? chunk[i]
+              : (chunk[i - 16] +
+                  (rr(w15, 7) ^ rr(w15, 18) ^ (w15 >>> 3)) +
+                  chunk[i - 7] +
+                  (rr(w2, 17) ^ rr(w2, 19) ^ (w2 >>> 10))) |
                 0);
-        const temp2 =
-          (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) +
-          ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
-        hash.unshift((temp1 + temp2) | 0);
-        hash[4] = (hash[4] + temp1) | 0;
-        hash.pop();
+        const t2 = (rr(a, 2) ^ rr(a, 13) ^ rr(a, 22)) + ((a & h[1]) ^ (a & h[2]) ^ (h[1] & h[2]));
+        h.unshift((t1 + t2) | 0);
+        h[4] = (h[4] + t1) | 0;
+        h.pop();
       }
-      for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+      for (let i = 0; i < 8; i++) h[i] = (h[i] + prev[i]) | 0;
     }
     for (let i = 0; i < 8; i++) {
-      for (let j = 3; j + 1; j--) {
-        const b = (hash[i] >> (j * 8)) & 255;
-        result += (b < 16 ? '0' : '') + b.toString(16);
+      for (let j = 3; j >= 0; j--) {
+        const b = (h[i] >> (j * 8)) & 255;
+        out += (b < 16 ? '0' : '') + b.toString(16);
       }
     }
-    return result;
+    return out;
   }
 
-  async function computeSha256(text) {
+  async function sha256Hex(text) {
     if (window.crypto && window.crypto.subtle) {
       try {
         const buf = new TextEncoder().encode(text);
@@ -600,63 +740,88 @@
           .map((b) => b.toString(16).padStart(2, '0'))
           .join('');
       } catch (_) {
-        // Fallback below
+        // fallback below
       }
     }
     return sha256Fallback(text);
   }
 
-  async function updateHashLab() {
-    if (!dom.labPayload) return;
-    const dict = I18N[state.lang];
-    const payload = dom.labPayload.value.trim() || 'EMPTY_INTENT';
-    const leafHex = await computeSha256(`STARKNET_L1_HASH_SIG_V1::${payload}`);
-    const rootHex = await computeSha256(
-      `ZK_STARK_COMMITMENT::${leafHex}::DELIBERATION_${state.delayHours}H`
+  async function updateVaultSandbox() {
+    if (!dom.vaultPayload) return;
+    const intent = dom.vaultPayload.value.trim() || 'EMPTY_INTENT';
+    const effectiveHours = state.delayHours + (state.vigilanceOn ? 48 : 0);
+
+    const leafHex = await sha256Hex(`${state.scheme}::${intent}`);
+    const rootHex = await sha256Hex(
+      `STARKNET_L1_VAULT::${leafHex}::DELAY_${effectiveHours}H::VIGILANCE_${state.vigilanceOn}`
     );
 
-    dom.labLeafHash.textContent = `0x${leafHex}`;
-    dom.labRootHash.textContent = `0x${rootHex}`;
+    dom.vaultLeaf.textContent = `0x${leafHex}`;
+    dom.vaultRoot.textContent = `0x${rootHex}`;
 
-    if (state.delayHours === 0) {
-      dom.labFinalityStatus.textContent = dict.labFinalityInstant;
+    if (state.vigilanceOn) {
+      const finalMs = Date.now() + effectiveHours * 3600000;
+      dom.vaultPolicy.className = 'telemetry-val telemetry-val--crimson';
+      dom.vaultPolicy.textContent = `VIGILANCE OVERRIDE ACTIVE · Delay extended to ${effectiveHours}h (${state.delayHours}h + 48h) · Finalizes ${formatDateTime(finalMs)}`;
+    } else if (effectiveHours === 0) {
+      dom.vaultPolicy.className = 'telemetry-val telemetry-val--gold';
+      dom.vaultPolicy.textContent = `${state.scheme} · Immediate finality (0h delay) · Zero elliptic-curve exposure`;
     } else {
-      const finalizeMs = Date.now() + state.delayHours * 3600000;
-      dom.labFinalityStatus.textContent = dict.labFinalityDelayed(
-        state.delayHours,
-        formatDateTime(finalizeMs)
-      );
+      const finalMs = Date.now() + effectiveHours * 3600000;
+      dom.vaultPolicy.className = 'telemetry-val telemetry-val--gold';
+      dom.vaultPolicy.textContent = `${state.scheme} · ${effectiveHours}h cancellation guard · Finalizes ${formatDateTime(finalMs)}`;
     }
   }
 
-  // Generate RFC 5545 .ics calendar reminder
+  function selectRule(ruleKey) {
+    const spec = RULES[ruleKey];
+    if (!spec) return;
+    dom.ruleButtons.forEach((b) =>
+      b.setAttribute('aria-selected', String(b.dataset.rule === ruleKey))
+    );
+    dom.blueprintTitle.textContent = spec.title;
+    dom.blueprintSpec.textContent = spec.spec;
+    dom.blueprintDiagram.innerHTML = spec.svg;
+    dom.blueprintCaption.textContent = spec.caption;
+  }
+
+  // ========================================================================
+  // UTILITIES (.ICS CALENDAR, SHARE, COPY, TOAST, SPOTLIGHT, SCROLL REVEALS)
+  // ========================================================================
+  let toastTimer = null;
+  function showToast(msg) {
+    if (!dom.toast) return;
+    dom.toast.textContent = msg;
+    dom.toast.classList.add('is-visible');
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => dom.toast.classList.remove('is-visible'), 2500);
+  }
+
   function downloadIcs() {
     const isTestnet = state.mode === 'testnet';
     const cfg = TARGETS[state.mode];
     const start = new Date(cfg.ms);
     const end = new Date(cfg.ms + 3600000);
-    const fmtIcs = (d) =>
-      d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
-
-    const title = isTestnet
+    const fmt = (d) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+    const summary = isTestnet
       ? 'Starknet L1 Post-Quantum Public Testnet Target (45 Days)'
       : 'Starknet L1 Post-Quantum Mainnet Target (Q1 2027 Horizon)';
-    const description = isTestnet
-      ? 'Estimated 45-day public testnet launch target announced by Eli Ben-Sasson on Dec 3, 2026. Vision: https://www.starknet.io/L1/ | Announcement: https://x.com/EliBenSasson/status/2128529650976473282'
-      : 'End of Q1 2027 mainnet target window for Starknet L1 post-quantum base layer. Vision: https://www.starknet.io/L1/';
+    const desc = isTestnet
+      ? 'Estimated 45-day public testnet target from Eli Ben-Sasson Dec 3, 2026 announcement. Vision: https://www.starknet.io/L1/ | Post: https://x.com/EliBenSasson/status/2128529650976473282'
+      : 'End of Q1 2027 target window for Starknet L1 post-quantum mainnet. Vision: https://www.starknet.io/L1/';
 
     const ics = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
-      'PRODID:-//Starknet L1 Countdown//PQAI Chronometer//EN',
+      'PRODID:-//Starknet L1//Post-Quantum Chronometer//EN',
       'CALSCALE:GREGORIAN',
       'BEGIN:VEVENT',
       `UID:starknet-l1-${state.mode}-${start.getTime()}@binharold.github.io`,
-      `DTSTAMP:${fmtIcs(new Date())}`,
-      `DTSTART:${fmtIcs(start)}`,
-      `DTEND:${fmtIcs(end)}`,
-      `SUMMARY:${title}`,
-      `DESCRIPTION:${description}`,
+      `DTSTAMP:${fmt(new Date())}`,
+      `DTSTART:${fmt(start)}`,
+      `DTEND:${fmt(end)}`,
+      `SUMMARY:${summary}`,
+      `DESCRIPTION:${desc}`,
       'URL:https://www.starknet.io/L1/',
       'END:VEVENT',
       'END:VCALENDAR',
@@ -671,340 +836,196 @@
     a.click();
     a.remove();
     URL.revokeObjectURL(url);
-    showToast(I18N[state.lang].toastCalendar);
+    showToast('Calendar reminder (.ics) downloaded');
   }
 
-  // ========================================================================
-  // BESPOKE SWISS HOROLOGICAL ASTROLABE & HASH-LATTICE CANVAS
-  // ========================================================================
-
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let canvasCtx = null;
-  let canvasSize = 0;
-
-  function resizeCanvas() {
-    if (!dom.canvas) return;
-    const rect = dom.canvas.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvasSize = Math.max(240, Math.min(rect.width, rect.height));
-    dom.canvas.width = Math.round(canvasSize * dpr);
-    dom.canvas.height = Math.round(canvasSize * dpr);
-    canvasCtx = dom.canvas.getContext('2d');
-    if (canvasCtx) {
-      canvasCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  function setupScrollEffects() {
+    const reveals = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window && !reducedMotion.matches) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      );
+      reveals.forEach((el) => io.observe(el));
+    } else {
+      reveals.forEach((el) => el.classList.add('is-visible'));
     }
+
+    const onScroll = () => {
+      const y = window.scrollY || 0;
+      if (dom.header) dom.header.classList.toggle('is-scrolled', y > 24);
+      if (dom.scrollProgress) {
+        const docH = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = docH > 0 ? Math.min(100, (y / docH) * 100) : 0;
+        dom.scrollProgress.style.width = `${pct}%`;
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
   }
 
-  function renderChronometerDial(nowMs) {
-    if (!canvasCtx || !canvasSize) return;
-    const ctx = canvasCtx;
-    const s = canvasSize;
-    const cx = s / 2 + state.pointer.x * 5;
-    const cy = s / 2 + state.pointer.y * 5;
-    const r = s * 0.44;
-
-    // Smooth pointer ease
-    state.pointer.x += (state.pointer.targetX - state.pointer.x) * 0.08;
-    state.pointer.y += (state.pointer.targetY - state.pointer.y) * 0.08;
-
-    ctx.clearRect(0, 0, s, s);
-
-    // Subtle atmospheric core halo
-    const halo = ctx.createRadialGradient(cx, cy, r * 0.05, cx, cy, r * 1.05);
-    halo.addColorStop(0, 'rgba(90, 216, 230, 0.075)');
-    halo.addColorStop(0.55, 'rgba(90, 216, 230, 0.018)');
-    halo.addColorStop(1, 'rgba(12, 14, 18, 0)');
-    ctx.fillStyle = halo;
-    ctx.beginPath();
-    ctx.arc(cx, cy, r * 1.05, 0, Math.PI * 2);
-    ctx.fill();
-
-    // 1. Outer precision degree ring (180 fine ticks)
-    ctx.save();
-    ctx.translate(cx, cy);
-    for (let i = 0; i < 120; i++) {
-      const angle = (i / 120) * Math.PI * 2 - Math.PI / 2;
-      const isMajor = i % 10 === 0;
-      const isCardinal = i % 30 === 0;
-      const inner = isCardinal ? r * 0.90 : isMajor ? r * 0.93 : r * 0.96;
-      ctx.strokeStyle = isCardinal
-        ? 'rgba(242, 239, 233, 0.58)'
-        : isMajor
-          ? 'rgba(242, 239, 233, 0.28)'
-          : 'rgba(242, 239, 233, 0.11)';
-      ctx.lineWidth = isCardinal ? 1.4 : 0.9;
-      ctx.beginPath();
-      ctx.moveTo(Math.cos(angle) * inner, Math.sin(angle) * inner);
-      ctx.lineTo(Math.cos(angle) * r, Math.sin(angle) * r);
-      ctx.stroke();
-    }
-
-    // Outer hairline frame
-    ctx.strokeStyle = 'rgba(242, 239, 233, 0.16)';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.arc(0, 0, r, 0, Math.PI * 2);
-    ctx.stroke();
-
-    // 2. Progress Arc (glacial ice-cyan) reflecting active countdown sprint
-    const cfg = TARGETS[state.mode];
-    const progress = Math.min(1, Math.max(0.015, (nowMs - ANNOUNCEMENT_MS) / (cfg.ms - ANNOUNCEMENT_MS)));
-    const arcR = r * 0.855;
-
-    ctx.strokeStyle = 'rgba(242, 239, 233, 0.08)';
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    ctx.arc(0, 0, arcR, 0, Math.PI * 2);
-    ctx.stroke();
-
-    ctx.strokeStyle = '#5ad8e6';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.arc(0, 0, arcR, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * progress);
-    ctx.stroke();
-
-    // 3. Harmonic rotating hash-lattice astrolabe rings
-    const secCycle = (nowMs % 60000) / 60000;
-    const slowRot = reducedMotion.matches ? 0.35 : (nowMs / 48000) * Math.PI * 2;
-    const counterRot = reducedMotion.matches ? -0.25 : -(nowMs / 72000) * Math.PI * 2;
-
-    // Astrolabe off-center meridian ring
-    ctx.save();
-    ctx.rotate(slowRot * 0.35);
-    ctx.strokeStyle = 'rgba(242, 239, 233, 0.15)';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.arc(0, -r * 0.14, r * 0.56, 0, Math.PI * 2);
-    ctx.stroke();
-
-    // Secondary elliptical quantum orbit
-    ctx.strokeStyle = 'rgba(90, 216, 230, 0.34)';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.ellipse(0, 0, r * 0.72, r * 0.36, Math.PI / 6, 0, Math.PI * 2);
-    ctx.stroke();
-
-    ctx.strokeStyle = 'rgba(242, 239, 233, 0.14)';
-    ctx.beginPath();
-    ctx.ellipse(0, 0, r * 0.72, r * 0.36, -Math.PI / 6, 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.restore();
-
-    // 4. Inner Merkle / STARK commitment polygon (8 hash nodes)
-    ctx.save();
-    ctx.rotate(counterRot * 0.5);
-    const polyR = r * 0.44;
-    const nodes = 8;
-    ctx.strokeStyle = 'rgba(242, 239, 233, 0.16)';
-    ctx.lineWidth = 0.9;
-    ctx.beginPath();
-    for (let i = 0; i <= nodes; i++) {
-      const a = (i / nodes) * Math.PI * 2;
-      const x = Math.cos(a) * polyR;
-      const y = Math.sin(a) * polyR;
-      if (i === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    }
-    ctx.stroke();
-
-    // Cross-chords symbolizing STARK hash folding
-    ctx.strokeStyle = 'rgba(90, 216, 230, 0.14)';
-    for (let i = 0; i < nodes / 2; i++) {
-      const a1 = (i / nodes) * Math.PI * 2;
-      const a2 = ((i + nodes / 2) / nodes) * Math.PI * 2;
-      ctx.beginPath();
-      ctx.moveTo(Math.cos(a1) * polyR, Math.sin(a1) * polyR);
-      ctx.lineTo(Math.cos(a2) * polyR, Math.sin(a2) * polyR);
-      ctx.stroke();
-    }
-
-    // Subtle node markers
-    for (let i = 0; i < nodes; i++) {
-      const a = (i / nodes) * Math.PI * 2;
-      ctx.fillStyle = i % 2 === 0 ? '#5ad8e6' : 'rgba(242, 239, 233, 0.55)';
-      ctx.beginPath();
-      ctx.arc(Math.cos(a) * polyR, Math.sin(a) * polyR, i % 2 === 0 ? 2.4 : 1.7, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    ctx.restore();
-
-    // 5. Center Starknet L1 precision star-core
-    ctx.strokeStyle = 'rgba(90, 216, 230, 0.45)';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.arc(0, 0, r * 0.14, 0, Math.PI * 2);
-    ctx.stroke();
-
-    ctx.fillStyle = '#f2efe9';
-    ctx.beginPath();
-    const starOuter = r * 0.085;
-    const starInner = r * 0.028;
-    for (let i = 0; i < 8; i++) {
-      const rad = i % 2 === 0 ? starOuter : starInner;
-      const a = (i / 8) * Math.PI * 2 - Math.PI / 2;
-      const x = Math.cos(a) * rad;
-      const y = Math.sin(a) * rad;
-      if (i === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    }
-    ctx.closePath();
-    ctx.fill();
-
-    // 6. Live sweeping horological second hand & Stark coral-vermilion dot
-    const sweepAngle = reducedMotion.matches
-      ? -Math.PI / 4
-      : secCycle * Math.PI * 2 - Math.PI / 2;
-    const dotX = Math.cos(sweepAngle) * arcR;
-    const dotY = Math.sin(sweepAngle) * arcR;
-
-    ctx.strokeStyle = 'rgba(238, 108, 91, 0.28)';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(Math.cos(sweepAngle) * (r * 0.18), Math.sin(sweepAngle) * (r * 0.18));
-    ctx.lineTo(dotX, dotY);
-    ctx.stroke();
-
-    ctx.fillStyle = '#ee6c5b';
-    ctx.beginPath();
-    ctx.arc(dotX, dotY, 4.2, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.restore();
-
-    // Update live sub-second telemetry readout
-    if (dom.dialSubsecond) {
-      const secFloat = ((nowMs % 60000) / 1000).toFixed(2).padStart(5, '0');
-      dom.dialSubsecond.textContent = `${secFloat} s · UTC`;
-    }
-  }
-
-  let rafId = null;
-  function animateDial() {
-    renderChronometerDial(Date.now());
-    if (!reducedMotion.matches) {
-      rafId = window.requestAnimationFrame(animateDial);
-    }
-  }
-
-  // Event listeners
-  function bindEvents() {
-    // Language toggle
-    [dom.langEn, dom.langTr].forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const next = btn.getAttribute('data-lang');
-        if (next === state.lang) return;
-        state.lang = next;
-        try {
-          window.localStorage.setItem('starknet_l1_lang', next);
-        } catch (_) {
-          // Ignore
-        }
-        applyLanguage();
+  function setupSpotlights() {
+    document.querySelectorAll('.spotlight-surface').forEach((el) => {
+      el.addEventListener('pointermove', (e) => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+        el.style.setProperty('--my', `${e.clientY - r.top}px`);
       });
     });
+  }
 
-    // Target mode switcher (Testnet 45d vs Mainnet Q1 2027)
+  function bindEvents() {
+    // Sound toggle
+    dom.soundToggle.addEventListener('click', () => {
+      state.soundOn = !state.soundOn;
+      dom.soundToggle.setAttribute('aria-pressed', String(state.soundOn));
+      dom.soundLabel.textContent = state.soundOn ? 'Tick: On' : 'Tick: Off';
+      if (dom.soundWavePath) {
+        dom.soundWavePath.setAttribute('opacity', state.soundOn ? '1' : '0.35');
+      }
+      if (state.soundOn) {
+        playMechanicalTick();
+        showToast('Mechanical chronometer tick enabled');
+      }
+    });
+
+    // Mode switch
     [dom.tabTestnet, dom.tabMainnet].forEach((tab) => {
       tab.addEventListener('click', () => {
-        const nextMode = tab.getAttribute('data-target-mode');
-        if (nextMode === state.mode) return;
-        state.mode = nextMode;
-        dom.tabTestnet.setAttribute('aria-selected', String(nextMode === 'testnet'));
-        dom.tabMainnet.setAttribute('aria-selected', String(nextMode === 'mainnet'));
-        updateCountdown(true);
-        if (reducedMotion.matches) renderChronometerDial(Date.now());
+        const next = tab.dataset.mode;
+        if (next === state.mode) return;
+        state.mode = next;
+        state.lastSec = -1;
+        dom.tabTestnet.setAttribute('aria-selected', String(next === 'testnet'));
+        dom.tabMainnet.setAttribute('aria-selected', String(next === 'mainnet'));
+        updateChronometer(Date.now(), true);
       });
     });
 
-    // Timezone toggle (UTC vs Local)
+    // Timezone switch
     [dom.tzUtc, dom.tzLocal].forEach((btn) => {
       btn.addEventListener('click', () => {
-        const nextTz = btn.getAttribute('data-tz');
-        if (nextTz === state.tz) return;
-        state.tz = nextTz;
-        dom.tzUtc.setAttribute('aria-pressed', String(nextTz === 'utc'));
-        dom.tzLocal.setAttribute('aria-pressed', String(nextTz === 'local'));
-        updateCountdown(true);
-        updateHashLab();
+        const next = btn.dataset.tz;
+        if (next === state.tz) return;
+        state.tz = next;
+        state.lastSec = -1;
+        dom.tzUtc.setAttribute('aria-pressed', String(next === 'utc'));
+        dom.tzLocal.setAttribute('aria-pressed', String(next === 'local'));
+        updateChronometer(Date.now(), true);
+        updateVaultSandbox();
       });
     });
 
     // Share on X
     dom.btnShareX.addEventListener('click', () => {
-      const dict = I18N[state.lang];
       const { d, h } = state.lastRemaining;
       const text =
         state.mode === 'testnet'
-          ? dict.shareTweetTestnet(d, h)
-          : dict.shareTweetMainnet(d, h);
-      const url = window.location.href.split('?')[0];
-      const intent = `https://x.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`;
-      window.open(intent, '_blank', 'noopener,noreferrer');
+          ? `${d}d ${h}h until Starknet L1's 45-day post-quantum public testnet target. Hash-based signatures & ZK-STARKs built to keep assets safe for 100 years. @Starknet @EliBenSasson`
+          : `${d}d ${h}h left in the Q1 2027 target horizon for Starknet L1's post-quantum mainnet. @Starknet @EliBenSasson`;
+      const url = window.location.href.split('#')[0];
+      window.open(
+        `https://x.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`,
+        '_blank',
+        'noopener,noreferrer'
+      );
     });
 
-    // Download .ics calendar file
     dom.btnCalendar.addEventListener('click', downloadIcs);
 
-    // Copy link
-    dom.btnCopyLink.addEventListener('click', async () => {
-      const url = window.location.href;
+    dom.btnCopy.addEventListener('click', async () => {
       try {
-        await navigator.clipboard.writeText(url);
-        showToast(I18N[state.lang].toastCopied);
+        await navigator.clipboard.writeText(window.location.href);
       } catch (_) {
-        const input = document.createElement('input');
-        input.value = url;
-        document.body.appendChild(input);
-        input.select();
+        const tmp = document.createElement('input');
+        tmp.value = window.location.href;
+        document.body.appendChild(tmp);
+        tmp.select();
         document.execCommand('copy');
-        input.remove();
-        showToast(I18N[state.lang].toastCopied);
+        tmp.remove();
       }
+      showToast('Countdown link copied to clipboard');
     });
 
-    // Interactive Hash Lab
-    dom.labPayload.addEventListener('input', () => {
-      updateHashLab();
+    // Quantum attack simulator buttons
+    dom.btnRunAttack.addEventListener('click', triggerQuantumAttack);
+    dom.btnResetAttack.addEventListener('click', resetQuantumAttack);
+
+    // Four rules selector
+    dom.ruleButtons.forEach((btn) => {
+      btn.addEventListener('click', () => selectRule(btn.dataset.rule));
     });
+
+    // Live Vault Sandbox controls
+    dom.vaultPayload.addEventListener('input', updateVaultSandbox);
 
     dom.delayButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
-        state.delayHours = Number(btn.getAttribute('data-delay'));
-        dom.delayButtons.forEach((b) =>
-          b.setAttribute('aria-pressed', String(b === btn))
-        );
-        updateHashLab();
+        state.delayHours = Number(btn.dataset.delay);
+        dom.delayButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        selectRule('deliberation');
+        updateVaultSandbox();
       });
     });
 
-    // Subtle canvas pointer parallax
-    if (dom.canvas) {
-      dom.canvas.addEventListener('pointermove', (e) => {
-        const rect = dom.canvas.getBoundingClientRect();
-        state.pointer.targetX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-        state.pointer.targetY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+    dom.schemeButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.scheme = btn.dataset.scheme;
+        dom.schemeButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        selectRule('agility');
+        updateVaultSandbox();
       });
-      dom.canvas.addEventListener('pointerleave', () => {
-        state.pointer.targetX = 0;
-        state.pointer.targetY = 0;
-      });
-    }
+    });
+
+    dom.btnVigilance.addEventListener('click', () => {
+      state.vigilanceOn = !state.vigilanceOn;
+      dom.btnVigilance.setAttribute('aria-pressed', String(state.vigilanceOn));
+      dom.btnVigilance.textContent = state.vigilanceOn ? 'Alert: Active' : 'Alert: Off';
+      selectRule('vigilance');
+      updateVaultSandbox();
+    });
+
+    // Hero pointer parallax
+    window.addEventListener(
+      'pointermove',
+      (e) => {
+        state.pointer.tx = (e.clientX / window.innerWidth - 0.5) * 2;
+        state.pointer.ty = (e.clientY / window.innerHeight - 0.5) * 2;
+      },
+      { passive: true }
+    );
 
     window.addEventListener('resize', () => {
-      resizeCanvas();
-      renderChronometerDial(Date.now());
-    });
-
-    reducedMotion.addEventListener('change', () => {
-      window.cancelAnimationFrame(rafId);
-      animateDial();
+      resizeHeroCanvas();
+      resizeSimCanvases();
     });
   }
 
-  // Initialize
-  resizeCanvas();
+  // Master 60fps animation loop
+  function frame(nowPerf) {
+    const nowMs = Date.now();
+    updateChronometer(nowMs, false);
+    drawHeroOptics(nowMs);
+    drawSimChambers(nowPerf);
+    window.requestAnimationFrame(frame);
+  }
+
+  // Boot
+  resizeHeroCanvas();
+  resizeSimCanvases();
+  initShards();
   bindEvents();
-  applyLanguage();
-  scheduleNextTick();
-  animateDial();
+  setupScrollEffects();
+  setupSpotlights();
+  selectRule('simplicity');
+  updateChronometer(Date.now(), true);
+  updateVaultSandbox();
+  window.requestAnimationFrame(frame);
 })();
